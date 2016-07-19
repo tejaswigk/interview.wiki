@@ -163,9 +163,7 @@ Spring provides a custom JavaServer Faces VariableResolver implementation that e
      
      <faces-config>
         <application>
-           <variable-resolver>
-              org.springframework.web.jsf.DelegatingVariableResolver
-           </variable-resolver>
+           <variable-resolver>org.springframework.web.jsf.DelegatingVariableResolver</variable-resolver>
         </application>
      </faces-config>`
      
