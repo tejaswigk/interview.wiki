@@ -126,13 +126,13 @@ Client program that uses the function.
 
 # What is the typical Bean life cycle in Spring Bean Factory Container ?
    Bean life cycle in Spring Bean Factory Container is as follows:
-The spring container finds the bean’s definition from the XML file and instantiates the bean.
-Using the dependency injection, spring populates all of the properties as specified in the bean definition
-If the bean implements the BeanNameAware interface, the factory calls setBeanName() passing the bean’s ID.
-If the bean implements the BeanFactoryAware interface, the factory calls setBeanFactory(), passing an instance of itself.
-If there are any BeanPostProcessors associated with the bean, their post- ProcessBeforeInitialization() methods will be called.
-If an init-method is specified for the bean, it will be called.
-Finally, if there are any BeanPostProcessors associated with the bean, their postProcessAfterInitialization() methods will be called.
+* The spring container finds the bean’s definition from the XML file and instantiates the bean.
+* Using the dependency injection, spring populates all of the properties as specified in the bean definition
+* If the bean implements the BeanNameAware interface, the factory calls setBeanName() passing the bean’s ID.
+* If the bean implements the BeanFactoryAware interface, the factory calls setBeanFactory(), passing an instance of itself.
+* If there are any BeanPostProcessors associated with the bean, their post- ProcessBeforeInitialization() methods will be called.
+* If an init-method is specified for the bean, it will be called.
+* Finally, if there are any BeanPostProcessors associated with the bean, their postProcessAfterInitialization() methods will be called.
 
 # What do you mean by Bean wiring ?
 
@@ -141,11 +141,11 @@ The act of creating associations between application components (beans) within t
 # What do you mean by Auto Wiring?
 
    The Spring container is able to autowire relationships between collaborating beans. This means that it is possible to automatically let Spring resolve collaborators (other beans) for your bean by inspecting the contents of the BeanFactory. The autowiring functionality has five modes.
-no
-byName
-byType
-constructor
-autodirect
+* no
+* byName
+* byType
+* constructor
+* autodirect
 
 # What is DelegatingVariableResolver?
 
