@@ -1,5 +1,5 @@
 
- # What is IOC (or Dependency Injection)? 
+# What is IOC (or Dependency Injection)? 
 
 The basic concept of the Inversion of Control pattern (also known as dependency injection) is that you do not create your objects but describe how they should be created. You don't directly connect your components and services together in code but describe which services are needed by which components in a configuration file. A container (in the case of the Spring framework, the IOC container) is then responsible for hooking it all up.
 
