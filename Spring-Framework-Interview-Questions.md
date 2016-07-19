@@ -1,4 +1,3 @@
-* auto-gen TOC:
 {:toc}
 
 # What is IOC (or Dependency Injection)? 
