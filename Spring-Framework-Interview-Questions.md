@@ -133,7 +133,7 @@ Client program that uses the function.
 * If the bean implements the BeanFactoryAware interface, the factory calls setBeanFactory(), passing an instance of itself.
 * If there are any BeanPostProcessors associated with the bean, their post- ProcessBeforeInitialization() methods will be called.
 * If an init-method is specified for the bean, it will be called.
-* Finally, if there are any BeanPostProcessors associated with the bean, their postProcessAfterInitialization() methods will be called.
+* Finally, if there are any BeanPostProcessors associated with the bean, their `postProcessAfterInitialization()` methods will be called.
 
 # What do you mean by Bean wiring ?
 
@@ -150,4 +150,4 @@ The act of creating associations between application components (beans) within t
 
 # What is DelegatingVariableResolver?
 
-       Spring provides a custom JavaServer Faces VariableResolver implementation that extends the standard Java Server Faces managed beans mechanism which lets you use JSF and Spring together. This variable resolver is called as DelegatingVariableResolver
+Spring provides a custom JavaServer Faces VariableResolver implementation that extends the standard Java Server Faces managed beans mechanism which lets you use JSF and Spring together. This variable resolver is called as _DelegatingVariableResolver_
