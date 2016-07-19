@@ -150,4 +150,22 @@ The act of creating associations between application components (beans) within t
 
 # What is DelegatingVariableResolver?
 
-Spring provides a custom JavaServer Faces VariableResolver implementation that extends the standard Java Server Faces managed beans mechanism which lets you use JSF and Spring together. This variable resolver is called as _DelegatingVariableResolver_
+Spring provides a custom JavaServer Faces VariableResolver implementation that extends the standard Java Server Faces managed beans mechanism which lets you use JSF and Spring together. This variable resolver is called as `DelegatingVariableResolver`
+
+# How to integrate  Java Server Faces (JSF) with Spring?
+
+   JSF and Spring do share some of the same features, most noticeably in the area of IOC services. By declaring JSF managed-beans in the faces-config.xml configuration file, you allow the FacesServlet to instantiate that bean at startup. Your JSF pages have access to these beans and all of their properties.We can integrate JSF and Spring in two ways:
+* **DelegatingVariableResolver:** Spring comes with a JSF variable resolver that lets you use JSF and Spring together.
+
+    <?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN"
+   "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<faces-config>
+   <application>
+      <variable-resolver>
+         org.springframework.web.jsf.DelegatingVariableResolver
+      </variable-resolver>
+   </application>
+</faces-config>
+    
