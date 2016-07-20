@@ -259,4 +259,23 @@ Types of advice:
 *_ After returning advice:_ Advice to be executed after a join point completes normally: for example, if a method returns without throwing an exception.
 * _After throwing advice:_ Advice to be executed if a method exits by throwing an exception.
 * _After (finally) advice:_ Advice to be executed regardless of the means by which a join point exits (normal or exceptional return).
-* _Around advice:_ Advice that surrounds a join point such as a method invocation. This is the most powerful kind of advice. Around advice can perform custom behavior before and after the method invocation. It is also responsible for choosing whether to proceed to the join point or to shortcut the advised method execution by returning its own return value or throwing an exception
+* _Around advice:_ Advice that surrounds a join point such as a method invocation. This is the most powerful kind of advice. Around advice can perform custom behavior before and after the method invocation. It is also responsible for choosing whether to proceed to the join point or to shortcut the advised method execution by returning its own return value or throwing an exception.
+
+# What are the types of the transaction management Spring supports ?
+
+   Spring Framework supports:
+Programmatic transaction management.
+Declarative transaction management.
+
+# What are the benefits of the Spring Framework transaction management ?
+
+   The Spring Framework provides a consistent abstraction for transaction management that delivers the following benefits:
+* Provides a consistent programming model across different transaction APIs such as JTA, JDBC, Hibernate, JPA, and JDO.
+* Supports declarative transaction management.
+* Provides a simpler API for programmatic transaction management than a number of complex transaction APIs such as JTA.
+* Integrates very well with Spring's various data access abstractions.
+
+# Why most users of the Spring Framework choose declarative transaction management ?
+
+   Most users of the Spring Framework choose declarative transaction management because it is the option with the least impact on application code, and hence is most consistent with the ideals of a non-invasive lightweight container.
+
