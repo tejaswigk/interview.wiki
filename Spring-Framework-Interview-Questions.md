@@ -200,3 +200,27 @@ Spring - JSF integration is useful when an event handler wishes to explicitly in
 To integrate your Struts application with Spring, we have two options:
 * Configure Spring to manage your Actions as beans, using the ContextLoaderPlugin, and set their dependencies in a Spring context file.
 * Subclass Spring's ActionSupport classes and grab your Spring-managed beans explicitly using a getWebApplicationContext() method.
+
+# What are ORM’s Spring supports ? 
+   Spring supports the following ORM’s :
+* Hibernate
+* iBatis
+* JPA (Java Persistence API)
+* TopLink
+* JDO (Java Data Objects)
+* OJB
+
+# What are the ways to access Hibernate using Spring ?
+   There are two approaches to Spring’s Hibernate integration:
+Inversion of Control with a HibernateTemplate and Callback
+Extending HibernateDaoSupport and Applying an AOP Interceptor
+
+# How to integrate Spring and Hibernate using HibernateDaoSupport?
+   Spring and Hibernate can integrate using Spring’s SessionFactory called LocalSessionFactory. The integration process is of 3 steps.
+* Configure the Hibernate SessionFactory
+* Extend your DAO Implementation from HibernateDaoSupport
+* Wire in Transaction Support with AOP
+
+# What are Bean scopes in Spring Framework ?
+
+   The Spring Framework supports exactly five scopes (of which three are available only if you are using a web-aware ApplicationContext). The scopes supported are listed below:
