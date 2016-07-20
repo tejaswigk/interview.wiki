@@ -343,7 +343,43 @@ Typically stateful.
 
    Spring and EJB feature comparison.
 
-| Feature       | EJB           | Spring        |
-| ------------- |:-------------:|:-------------:|
-|Transaction management | * Must use a JTA transaction manager. * Supports transactions that span remote method calls.| * Supports multiple transaction environments through its PlatformTransactionManager interface, including JTA, Hibernate, JDO, and JDBC.
-* Does not natively support distributed transactions—it must be used with a JTA transaction manager.|
+<table cellspacing="2" cellpadding="2" border="1" class="mytable" align="justify" style="border: 1px solid rgb(173, 210, 226);">
+<tbody><tr valign="top" bgcolor="#add2e2">
+<th>Feature</th>
+<th>EJB</th>
+<th>Spring</th></tr>
+
+<tr valign="top" class="odd"><td>Transaction management</td>
+<td><ul>
+<li>Must use a JTA transaction manager.</li>
+<li>Supports transactions that span remote method calls.</li></ul></td>
+<td><ul>
+<li>Supports multiple transaction environments through its <tt>PlatformTransactionManager</tt> interface, including JTA, Hibernate, JDO, and JDBC.</li>
+<li>Does not natively support distributed transactions—it must be used with a JTA transaction manager.</li></ul></td></tr>
+
+<tr valign="top" class="even"><td>Declarative transaction support</td>
+<td><ul>
+<li>Can define transactions declaratively through the deployment descriptor.</li>
+<li>Can define transaction behavior per method or per class by using the wildcard character *.</li>
+<li>Cannot declaratively define rollback behavior—this must be done programmatically.</li></ul></td>
+<td><ul>
+<li>Can define transactions declaratively through the Spring configuration file or through class metadata.</li>
+<li>Can define which methods to apply transaction behavior explicitly or by using regular expressions.</li>
+<li>Can declaratively define rollback behavior per method and per exception type.</li></ul></td></tr>
+
+<tr valign="top" class="odd"><td>Persistence</td>
+<td>Supports programmatic bean-managed persistence and declarative container managed persistence.</td>
+<td>Provides a framework for integrating with several persistence technologies, including JDBC, Hibernate, JDO, and iBATIS.</td></tr>
+
+<tr valign="top" class="even"><td>Declarative security</td>
+<td><ul>
+<li>Supports declarative security through users and roles. The management and implementation of users and roles is container specific.</li>
+<li>Declarative security is configured in the deployment descriptor.</li></ul></td>
+<td><ul>
+<li>No security implementation out-of-the box.</li>
+<li>Acegi, an open source security framework built on top of Spring, provides declarative security through the Spring configuration file or class metadata.</li></ul></td></tr>
+
+<tr valign="top" class="odd"><td>Distributed computing</td>
+<td>Provides container-managed remote method calls.</td>
+<td>Provides proxying for remote calls via RMI, JAX-RPC, and web services.</td></tr>
+</tbody></table>
