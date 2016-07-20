@@ -224,3 +224,39 @@ Extending HibernateDaoSupport and Applying an AOP Interceptor
 # What are Bean scopes in Spring Framework ?
 
    The Spring Framework supports exactly five scopes (of which three are available only if you are using a web-aware ApplicationContext). The scopes supported are listed below:
+
+| Scope         | Description   |
+| ------------- |:-------------:|
+| singleton     | Scopes a single bean definition to a single object instance per Spring IoC container. |
+| prototype     | Scopes a single bean definition to any number of object instances.|
+| request       | Scopes a single bean definition to the lifecycle of a single HTTP request; that is each and every HTTP request will have its own instance of a bean created off the back of a single bean definition. Only valid in the context of a web-aware Spring ApplicationContext.|
+| session | Scopes a single bean definition to the lifecycle of a HTTP Session. Only valid in the context of a web-aware Spring ApplicationContext. |
+| global session | Scopes a single bean definition to the lifecycle of a global HTTP Session. Typically only valid when used in a portlet context. Only valid in the context of a web-aware Spring ApplicationContext.|
+
+# What is AOP?
+
+   Aspect-oriented programming, or AOP, is a programming technique that allows programmers to modularize crosscutting concerns, or behavior that cuts across the typical divisions of responsibility, such as logging and transaction management. The core construct of AOP is the aspect, which encapsulates behaviors affecting multiple classes into reusable modules.
+
+# How the AOP used in Spring?
+
+   AOP is used in the Spring Framework: To provide declarative enterprise services, especially as a replacement for EJB declarative services. The most important such service is declarative transaction management, which builds on the Spring Framework's transaction abstraction.To allow users to implement custom aspects, complementing their use of OOP with AOP. 
+
+# What do you mean by Aspect ?
+
+   A modularization of a concern that cuts across multiple objects. Transaction management is a good example of a crosscutting concern in J2EE applications. In Spring AOP, aspects are implemented using regular classes (the schema-based approach) or regular classes annotated with the @Aspect annotation (@AspectJ style).
+
+# What do you mean by JointPoint?
+
+A point during the execution of a program, such as the execution of a method or the handling of an exception. In Spring AOP, a join point always represents a method execution.
+
+# What do you mean by Advice?
+
+Action taken by an aspect at a particular join point. Different types of advice include "around," "before" and "after" advice. Many AOP frameworks, including Spring, model an advice as an interceptor, maintaining a chain of interceptors "around" the join point.
+
+# What are the types of Advice?
+Types of advice:
+* _Before advice:_ Advice that executes before a join point, but which does not have the ability to prevent execution flow proceeding to the join point (unless it throws an exception).
+*_ After returning advice:_ Advice to be executed after a join point completes normally: for example, if a method returns without throwing an exception.
+* _After throwing advice:_ Advice to be executed if a method exits by throwing an exception.
+* _After (finally) advice:_ Advice to be executed regardless of the means by which a join point exits (normal or exceptional return).
+* _Around advice:_ Advice that surrounds a join point such as a method invocation. This is the most powerful kind of advice. Around advice can perform custom behavior before and after the method invocation. It is also responsible for choosing whether to proceed to the join point or to shortcut the advised method execution by returning its own return value or throwing an exception
