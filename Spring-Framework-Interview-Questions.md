@@ -308,3 +308,42 @@ Spring DAO classes throw exceptions which are subclasses of DataAccessException(
 # What is SQLExceptionTranslator ?
 
 `SQLExceptionTranslator`, is an interface to be implemented by classes that can translate between SQLExceptions and Spring's own data-access-strategy-agnostic 1org.springframework.dao.DataAccessException`.
+
+# What is Spring's JdbcTemplate ?
+
+Spring's JdbcTemplate is central class to interact with a database through JDBC. JdbcTemplate provides many convenience methods for doing things such as converting database data into primitives or objects, executing prepared and callable statements, and providing custom database error handling. 
+
+```js
+JdbcTemplate template = new JdbcTemplate(myDataSource);
+```
+
+# What is PreparedStatementCreator ?
+   PreparedStatementCreator:
+* Is one of the most common used interfaces for writing data to database.
+* Has one method – createPreparedStatement(Connection)
+* Responsible for creating a PreparedStatement.
+* Does not need to handle SQLExceptions.
+
+
+# What is SQLProvider ?
+   SQLProvider:
+* Has one method – getSql()
+* Typically implemented by PreparedStatementCreator implementers.
+* Useful for debugging.
+
+
+# What is RowCallbackHandler ?
+   The RowCallbackHandler interface extracts values from each row of a ResultSet.
+Has one method – processRow(ResultSet)
+Called for each row in ResultSet.
+Typically stateful.
+
+
+# What are the differences between EJB and Spring ?
+
+   Spring and EJB feature comparison.
+
+| Feature       | EJB           | Spring        |
+| ------------- |:-------------:|:-------------:|
+|Transaction management | * Must use a JTA transaction manager. * Supports transactions that span remote method calls.| * Supports multiple transaction environments through its PlatformTransactionManager interface, including JTA, Hibernate, JDO, and JDBC.
+* Does not natively support distributed transactions—it must be used with a JTA transaction manager.|
