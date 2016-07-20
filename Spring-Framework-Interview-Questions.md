@@ -158,20 +158,15 @@ Spring provides a custom JavaServer Faces VariableResolver implementation that e
 * **DelegatingVariableResolver:** Spring comes with a JSF variable resolver that lets you use JSF and Spring together.
 
 ```js
-root.end({ allowEmpty: true});
-// with allowEmpty: true
-<?xml version="1.0"?><root></root>
-// with allowEmpty: false
-<?xml version="1.0"?><root/>
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN"
+   "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<faces-config>
+   <application>
+      <variable-resolver>
+         org.springframework.web.jsf.DelegatingVariableResolver
+      </variable-resolver>
+   </application>
+</faces-config>
 ```
-     <?xml version="1.0" encoding="UTF-8"?>
-     <!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN"
-        "http://www.springframework.org/dtd/spring-beans.dtd">
-     
-     <faces-config>
-        <application>
-           <variable-resolver>org.springframework.web.jsf.DelegatingVariableResolver</variable-resolver>
-        </application>
-     </faces-config>`
-     
-    
