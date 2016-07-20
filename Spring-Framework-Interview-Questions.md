@@ -57,7 +57,7 @@ The JDBC abstraction layer of the Spring offers a meaningful exception hierarchy
  Spring Framework Modules
        Spring comprises of seven modules. They are..
 	   
-http://www.developersbook.com/images/spring_framework.gif
+[[http://www.developersbook.com/images/spring_framework.gif]]
 
 The core container:
 The core container provides the essential functionality of the Spring framework. A primary component of the core container is the BeanFactory, an implementation of the Factory pattern. The BeanFactory applies the Inversion of Control (IOC) pattern to separate an application's configuration and dependency specification from the actual application code.
@@ -170,3 +170,5 @@ Spring provides a custom JavaServer Faces VariableResolver implementation that e
    </application>
 </faces-config>
 ```
+
+[[http://www.developersbook.com/spring/images/Jsf-Spring.jpg]]
