@@ -279,3 +279,32 @@ Declarative transaction management.
 
    Most users of the Spring Framework choose declarative transaction management because it is the option with the least impact on application code, and hence is most consistent with the ideals of a non-invasive lightweight container.
 
+# Explain the similarities and differences between EJB CMT and the Spring Framework's declarative transaction management ?
+
+   The basic approach is similar: it is possible to specify transaction behavior (or lack of it) down to individual method level. It is possible to make a setRollbackOnly() call within a transaction context if necessary. The differences are:
+* Unlike EJB CMT, which is tied to JTA, the Spring Framework's declarative transaction management works in any environment. It can work with JDBC, JDO, Hibernate or other transactions under the covers, with configuration changes only.
+* The Spring Framework enables declarative transaction management to be applied to any class, not merely special classes such as EJBs.
+* The Spring Framework offers declarative rollback rules: this is a feature with no EJB equivalent. Both programmatic and declarative support for rollback rules is provided.
+* The Spring Framework gives you an opportunity to customize transactional behavior, using AOP. With EJB CMT, you have no way to influence the container's transaction management other than setRollbackOnly().
+* The Spring Framework does not support propagation of transaction contexts across remote calls, as do high-end application servers.
+
+
+# When to use programmatic and declarative transaction management ?
+
+   Programmatic transaction management is usually a good idea only if you have a small number of transactional operations. 
+On the other hand, if your application has numerous transactional operations, declarative transaction management is usually worthwhile. It keeps transaction management out of business logic, and is not difficult to configure. 
+
+
+# Explain about the Spring DAO support ?
+
+The Data Access Object (DAO) support in Spring is aimed at making it easy to work with data access technologies like JDBC, Hibernate or JDO in a consistent way. This allows one to switch between the persistence technologies fairly easily and it also allows one to code without worrying about catching exceptions that are specific to each technology.
+
+
+# What are the exceptions thrown by the Spring DAO classes ?
+
+Spring DAO classes throw exceptions which are subclasses of DataAccessException(org.springframework.dao.DataAccessException).Spring provides a convenient translation from technology-specific exceptions like SQLException to its own exception class hierarchy with the DataAccessException as the root exception. These exceptions wrap the original exception.
+
+
+# What is SQLExceptionTranslator ?
+
+`SQLExceptionTranslator`, is an interface to be implemented by classes that can translate between SQLExceptions and Spring's own data-access-strategy-agnostic 1org.springframework.dao.DataAccessException`.
