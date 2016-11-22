@@ -1,3 +1,5 @@
+Reference From: https://www.infoq.com/articles/springmvc_jsx-rs
+
 # Introduction
 Over the past few years REST has become an important concept influencing the design of web frameworks, web protocols and applications. If you haven't been exposed to it, see this brief introduction among many others you can find.
 
@@ -38,7 +40,7 @@ Both Jersey and Spring MVC will rely on Spring's ContextLoaderListener to load b
 </listener>
 The ContextLoaderListener can be used in the context of any web or REST framework.
 
-Set Up Spring-Managed JAX-RS Resources In Jersey
+# Set Up Spring-Managed JAX-RS Resources In Jersey
 
 Jersey provides support for using Spring in the REST layer. It can be enabled in two simple steps (actually three if you include adding the build dependency on the maven artifact com.sun.jersey.contribs:jersey-spring).
 
@@ -122,7 +124,7 @@ public class PortfolioResource {
 }
 Root and sub-resources in JAX-RS set up a processing chain that involves multiple resources:
 
-
+![](https://cdn.infoq.com/statics_s2_20161122-0331/resource/articles/springmvc_jsx-rs/en/resources/resource-chain.jpg)
 
 Keep in mind resource classes are web service layer components and should remain focused on web service related processing such as translating input, preparing the response, setting the response code, etc. It's also worth pointing out that the practicalities of separating web services logic from business logic often necessitate wrapping business logic into a single method that serves as a transaction boundary.
 
@@ -298,7 +300,7 @@ HttpMessageConverter types are registered with the AnnotationMethodHandlerAdapte
 <oxm:jaxb2-marshaller id="jaxb2Marshaller"/>
 The following diagram illustrates this configuration:
 
-
+![](https://cdn.infoq.com/statics_s2_20161122-0331/resource/articles/springmvc_jsx-rs/en/resources/handler-adapter.jpg)
 
 The new mvc custom namespace in Spring 3 automates the above configuration. All you need to do is add:
 
